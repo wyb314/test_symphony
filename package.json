@@ -1,0 +1,17 @@
+{
+  "name": "atl-11-astar-p5-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "test": "node --test",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "p5": "^1.11.3",
+    "vite": "^6.3.5"
+  },
+  "devDependencies": {}
+}
