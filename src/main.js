@@ -14,11 +14,11 @@ const START_CELL = { col: 3, row: 10 };
 const GOAL_CELL = { col: 26, row: 10 };
 
 const palette = {
-  page: "#f4f1e8",
-  panel: "#fffdf7",
+  page: "#f6f7f8",
+  panel: "#ffffff",
   ink: "#18201c",
   muted: "#586159",
-  grid: "#c9c5b8",
+  grid: "#cfd6dc",
   wall: "#26362d",
   start: "#0f8f6e",
   goal: "#c83754",
