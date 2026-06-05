@@ -1,4 +1,5 @@
 node_modules/
 dist/
 .npm-cache/
+.codex-publish/
 .DS_Store
