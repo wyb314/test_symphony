@@ -3,57 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>A* Pathfinder Lab</title>
+    <title>A* 寻路实验室</title>
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
     <main class="app-shell">
-      <section class="hud" aria-label="Pathfinder controls">
+      <section class="hud" aria-label="寻路控制">
         <div class="title-block">
-          <p class="eyebrow">P5.js pathfinding game</p>
-          <h1>A* Pathfinder Lab</h1>
-          <p class="status-line" id="statusText">Draw walls, place start and goal, then run A*.</p>
+          <p class="eyebrow">P5.js 寻路游戏</p>
+          <h1>A* 寻路实验室</h1>
+          <p class="status-line" id="statusText">画墙、放起点和终点，然后运行 A*。</p>
         </div>
 
-        <div class="toolbar" aria-label="Board editing tools">
+        <div class="toolbar" aria-label="棋盘编辑工具">
           <fieldset class="mode-group">
-            <legend>Tool</legend>
+            <legend>工具</legend>
             <div class="segmented" id="modeButtons">
-              <button type="button" data-mode="wall" aria-pressed="true">Wall</button>
-              <button type="button" data-mode="erase" aria-pressed="false">Erase</button>
-              <button type="button" data-mode="start" aria-pressed="false">Start</button>
-              <button type="button" data-mode="goal" aria-pressed="false">Goal</button>
+              <button type="button" data-mode="wall" aria-pressed="true">墙</button>
+              <button type="button" data-mode="erase" aria-pressed="false">擦除</button>
+              <button type="button" data-mode="start" aria-pressed="false">起点</button>
+              <button type="button" data-mode="goal" aria-pressed="false">终点</button>
             </div>
           </fieldset>
 
-          <div class="actions" aria-label="Search actions">
-            <button type="button" id="runButton">Run</button>
-            <button type="button" id="stepButton">Step</button>
-            <button type="button" id="resetSearchButton">Reset search</button>
-            <button type="button" id="randomButton">Random walls</button>
-            <button type="button" id="clearButton">Clear board</button>
+          <div class="actions" aria-label="搜索操作">
+            <button type="button" id="runButton">运行</button>
+            <button type="button" id="stepButton">单步</button>
+            <button type="button" id="resetSearchButton">重置搜索</button>
+            <button type="button" id="randomButton">随机墙</button>
+            <button type="button" id="clearButton">清空棋盘</button>
           </div>
 
           <div class="settings">
             <label>
-              <span>Speed</span>
+              <span>速度</span>
               <input id="speedSlider" type="range" min="1" max="24" value="8" />
             </label>
             <label>
-              <span>Wall density</span>
+              <span>墙密度</span>
               <input id="densitySlider" type="range" min="10" max="45" value="28" />
             </label>
           </div>
         </div>
 
         <div class="scorebar" aria-live="polite">
-          <span id="openCount">Open: 0</span>
-          <span id="closedCount">Closed: 0</span>
-          <span id="pathCount">Path: 0</span>
+          <span id="openCount">开放: 0</span>
+          <span id="closedCount">已探索: 0</span>
+          <span id="pathCount">路径: 0</span>
         </div>
       </section>
 
-      <section class="board-stage" aria-label="A star pathfinding board">
+      <section class="board-stage" aria-label="A star 寻路棋盘">
         <div id="sketch" class="sketch-frame"></div>
       </section>
     </main>

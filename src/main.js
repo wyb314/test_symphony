@@ -55,12 +55,12 @@ let hoverCell = null;
 let canvasWidth = 900;
 let canvasHeight = 600;
 let cellSize = 30;
-let lastStatus = "Draw walls, place start and goal, then run A*.";
+let lastStatus = "画墙、放起点和终点，然后运行 A*。";
 
-function resetSearch(message = "Search reset. Run or step through A*.") {
+function resetSearch(message = "搜索已重置。运行或单步执行 A*。") {
   search = null;
   running = false;
-  runButton.textContent = "Run";
+  runButton.textContent = "运行";
   setStatus(message);
   updateStats();
 }
@@ -72,9 +72,9 @@ function setStatus(message) {
 
 function updateStats() {
   const current = search ?? createSearch(start, goal);
-  openCount.textContent = `Open: ${current.open.size}`;
-  closedCount.textContent = `Closed: ${current.closed.size}`;
-  pathCount.textContent = `Path: ${current.path.length}`;
+  openCount.textContent = `开放: ${current.open.size}`;
+  closedCount.textContent = `已探索: ${current.closed.size}`;
+  pathCount.textContent = `路径: ${current.path.length}`;
 }
 
 function ensureSearch() {
@@ -95,21 +95,21 @@ function advanceSearch() {
 
   if (result.status === "blocked") {
     running = false;
-    runButton.textContent = "Run";
-    setStatus("No path found. Edit the board or clear walls and try again.");
+    runButton.textContent = "运行";
+    setStatus("没有找到路径。编辑棋盘或清空墙后再试。");
     updateStats();
     return;
   }
 
   if (result.status === "found") {
     running = false;
-    runButton.textContent = "Run";
-    setStatus(`Path found in ${search.path.length} cells.`);
+    runButton.textContent = "运行";
+    setStatus(`找到路径，共 ${search.path.length} 个格子。`);
     updateStats();
     return;
   }
 
-  setStatus("A* is exploring the lowest estimated cost cells.");
+  setStatus("A* 正在探索估计成本最低的格子。");
   updateStats();
 }
 
@@ -122,7 +122,7 @@ function applyMode(cell) {
     if (!sameCell(cell, goal)) {
       start = { ...cell };
       walls[cell.row][cell.col] = false;
-      resetSearch("Start moved. Run A* to solve the new route.");
+      resetSearch("起点已移动。运行 A* 来求解新路线。");
     }
     return;
   }
@@ -131,7 +131,7 @@ function applyMode(cell) {
     if (!sameCell(cell, start)) {
       goal = { ...cell };
       walls[cell.row][cell.col] = false;
-      resetSearch("Goal moved. Run A* to solve the new route.");
+      resetSearch("终点已移动。运行 A* 来求解新路线。");
     }
     return;
   }
@@ -141,7 +141,7 @@ function applyMode(cell) {
   }
 
   walls[cell.row][cell.col] = activeMode === "wall";
-  resetSearch(activeMode === "wall" ? "Wall placed." : "Wall erased.");
+  resetSearch(activeMode === "wall" ? "已放置墙。" : "已擦除墙。");
 }
 
 function setMode(mode) {
@@ -165,14 +165,14 @@ function randomizeWalls() {
     }
   }
 
-  resetSearch("Random walls generated. Run A* to test the maze.");
+  resetSearch("已生成随机墙。运行 A* 来测试迷宫。");
 }
 
 function clearBoard() {
   walls = makeGrid();
   start = { ...START_CELL };
   goal = { ...GOAL_CELL };
-  resetSearch("Board cleared. Draw a route challenge.");
+  resetSearch("棋盘已清空。画一个路线挑战。");
 }
 
 function runOrPause() {
@@ -181,13 +181,13 @@ function runOrPause() {
   }
 
   running = !running;
-  runButton.textContent = running ? "Pause" : "Run";
-  setStatus(running ? "A* is running." : "A* paused.");
+  runButton.textContent = running ? "暂停" : "运行";
+  setStatus(running ? "A* 正在运行。" : "A* 已暂停。");
 }
 
 function stepOnce() {
   running = false;
-  runButton.textContent = "Run";
+  runButton.textContent = "运行";
   advanceSearch();
 }
 
@@ -292,7 +292,7 @@ new p5((p) => {
   p.setup = () => {
     const canvas = p.createCanvas(canvasWidth, canvasHeight);
     canvas.parent(sketchHost);
-    canvas.elt.setAttribute("aria-label", "Interactive A star pathfinding grid");
+    canvas.elt.setAttribute("aria-label", "交互式 A star 寻路网格");
     canvas.elt.style.touchAction = "none";
     p.frameRate(30);
     sizeCanvas(p);
